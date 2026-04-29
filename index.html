@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Memory Check — A 2-Minute Self-Assessment</title>
+<meta name="description" content="A simple, private memory self-check. Answer 8 short questions and get an instant personalized result.">
+<meta property="og:title" content="Quick Memory Check 🧠">
+<meta property="og:description" content="Take this 2-minute self-assessment to see how your memory has been recently.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #f4f1ea;
+    --bg-card: #fbfaf6;
+    --ink: #1c2419;
+    --ink-soft: #5a6155;
+    --ink-muted: #8a8f85;
+    --accent: #2d5a3d;
+    --accent-soft: #e8efe5;
+    --accent-deep: #1f3f2a;
+    --warn: #b8612a;
+    --warn-soft: #f5e8db;
+    --alert: #a13d2d;
+    --alert-soft: #f3dcd6;
+    --line: #d9d4c5;
+    --line-soft: #e8e3d4;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(45,90,61,0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(184,97,42,0.04) 0%, transparent 40%);
+  }
+
+  .app {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--bg-card);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .brand-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .progress-text {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 3px;
+    background: var(--line-soft);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Screens */
+  .screen { display: none; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Welcome screen */
+  .welcome-eyebrow {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .welcome-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+  .welcome-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .welcome-desc {
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+  .welcome-meta {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .meta-item {
+    flex: 1;
+  }
+  .meta-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .meta-value {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .disclaimer {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    padding: 14px 16px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 28px;
+  }
+
+  /* Question screen */
+  .question-num {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .question-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+  .question-sub {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .option {
+    background: var(--bg-card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .option:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .option.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-deep);
+  }
+  .option-radio {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .option.selected .option-radio {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .option.selected .option-radio::after {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--bg-card);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .btn {
+    padding: 16px 22px;
+    border-radius: 12px;
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg-card);
+    flex: 1;
+  }
+  .btn-primary:hover { background: var(--accent-deep); }
+  .btn-primary:disabled {
+    background: var(--line);
+    color: var(--ink-muted);
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1.5px solid var(--line);
+    padding: 16px 18px;
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink-soft);
+    color: var(--ink);
+  }
+
+  /* Result screen */
+  .result-eyebrow {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .result-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .result-score {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 24px;
+    padding: 10px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+  }
+  .score-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+  }
+  .score-total {
+    color: var(--ink-muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .result-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .result-card.green::before { background: var(--accent); }
+  .result-card.yellow::before { background: var(--warn); }
+  .result-card.red::before { background: var(--alert); }
+
+  .result-band {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .result-card.green .result-band { color: var(--accent-deep); }
+  .result-card.yellow .result-band { color: var(--warn); }
+  .result-card.red .result-band { color: var(--alert); }
+
+  .result-text {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .result-list {
+    list-style: none;
+    padding: 0;
+  }
+  .result-list li {
+    padding: 10px 0;
+    padding-left: 24px;
+    position: relative;
+    font-size: 14.5px;
+    color: var(--ink);
+    border-top: 1px solid var(--line-soft);
+  }
+  .result-list li:first-child { border-top: none; }
+  .result-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .result-footer {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+    padding: 20px 16px;
+    border-top: 1px solid var(--line-soft);
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+  .result-footer strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .share-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+  .share-btn {
+    flex: 1;
+    padding: 14px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .share-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .share-btn.whatsapp {
+    background: #25D366;
+    color: white;
+    border-color: #25D366;
+  }
+  .share-btn.whatsapp:hover {
+    background: #1ea952;
+    border-color: #1ea952;
+  }
+
+  /* Small touch on mobile */
+  @media (max-width: 400px) {
+    .welcome-title { font-size: 32px; }
+    .question-text { font-size: 22px; }
+    .result-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-text">Memory Check</div>
+    </div>
+    <div class="progress-text" id="progressText">Start</div>
+  </header>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Welcome -->
+  <section class="screen active" id="welcomeScreen">
+    <div class="welcome-eyebrow">Self-Assessment</div>
+    <h1 class="welcome-title">A quick check on your <em>memory</em>.</h1>
+    <p class="welcome-desc">Eight short questions about how your memory has been recently. Your answers stay private — nothing is sent or saved.</p>
+
+    <div class="welcome-meta">
+      <div class="meta-item">
+        <div class="meta-label">Time</div>
+        <div class="meta-value">~2 min</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Questions</div>
+        <div class="meta-value">8</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Privacy</div>
+        <div class="meta-value">100%</div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      This is an informational self-check, not a medical diagnosis. If you have real concerns about your memory, please consult a doctor.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="startQuiz()">Begin check →</button>
+    </div>
+  </section>
+
+  <!-- Question -->
+  <section class="screen" id="questionScreen">
+    <div class="question-num" id="questionNum">Question 1 of 8</div>
+    <h2 class="question-text" id="questionText"></h2>
+    <p class="question-sub" id="questionSub"></p>
+
+    <div class="options" id="optionsContainer"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="backBtn" onclick="prevQuestion()">← Back</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section class="screen" id="resultScreen">
+    <div class="result-eyebrow">Your Result</div>
+    <h2 class="result-title" id="resultTitle"></h2>
+    <div class="result-score">
+      <span class="score-num" id="scoreNum">0</span>
+      <span class="score-total">/ 24 points</span>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="result-band" id="resultBand"></div>
+      <p class="result-text" id="resultText"></p>
+      <ul class="result-list" id="resultList"></ul>
+    </div>
+
+    <div class="result-footer">
+      <strong>Important:</strong> This self-check is not a diagnosis. Many things — sleep, stress, medication, mood, and even dehydration — can affect memory short-term. If symptoms persist or worsen, please speak to a healthcare professional.
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn whatsapp" onclick="shareWhatsApp()">
+        Share on WhatsApp
+      </button>
+      <button class="share-btn" onclick="restart()">Retake</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const questions = [
+    {
+      text: "How often do you forget recent conversations or events?",
+      sub: "Things that happened in the last day or two.",
+      options: [
+        { label: "Almost never", points: 0 },
+        { label: "Occasionally — a small detail here or there", points: 1 },
+        { label: "Often — I forget bigger parts of conversations", points: 2 },
+        { label: "Frequently — I forget whole conversations happened", points: 3 }
+      ]
+    },
+    {
+      text: "Do you misplace everyday items?",
+      sub: "Keys, phone, wallet, glasses, etc.",
+      options: [
+        { label: "Rarely — I usually know where things are", points: 0 },
+        { label: "Sometimes — once or twice a week", points: 1 },
+        { label: "Often — almost daily", points: 2 },
+        { label: "Constantly — and I find them in unusual places", points: 3 }
+      ]
+    },
+    {
+      text: "Do you repeat yourself in conversation?",
+      sub: "Telling the same story or asking the same question.",
+      options: [
+        { label: "No, almost never", points: 0 },
+        { label: "Once in a while", points: 1 },
+        { label: "Often — others have pointed it out", points: 2 },
+        { label: "Frequently — even within the same conversation", points: 3 }
+      ]
+    },
+    {
+      text: "Do you forget names of people you know well?",
+      sub: "Family, friends, longtime colleagues.",
+      options: [
+        { label: "Almost never", points: 0 },
+        { label: "Occasionally with people I rarely see", points: 1 },
+        { label: "Sometimes with people I see regularly", points: 2 },
+        { label: "Often — even with close family or friends", points: 3 }
+      ]
+    },
+    {
+      text: "Do you forget appointments, dates, or commitments?",
+      sub: "Without a reminder system.",
+      options: [
+        { label: "Rarely — I keep track easily", points: 0 },
+        { label: "Sometimes — I rely on reminders", points: 1 },
+        { label: "Often — even with reminders I miss things", points: 2 },
+        { label: "Frequently — it causes problems", points: 3 }
+      ]
+    },
+    {
+      text: "Do you have trouble finding the right word when speaking?",
+      sub: "Word on the tip of your tongue.",
+      options: [
+        { label: "Rarely", points: 0 },
+        { label: "Occasionally — happens to everyone", points: 1 },
+        { label: "Often — it interrupts my speech", points: 2 },
+        { label: "Frequently — and I substitute wrong words", points: 3 }
+      ]
+    },
+    {
+      text: "Do you get confused in familiar places or with familiar tasks?",
+      sub: "Routes you know, routines you do daily.",
+      options: [
+        { label: "No, almost never", points: 0 },
+        { label: "Rarely — only when distracted", points: 1 },
+        { label: "Sometimes — even in familiar settings", points: 2 },
+        { label: "Often — I lose track of where I am or what I was doing", points: 3 }
+      ]
+    },
+    {
+      text: "Is forgetfulness affecting your daily life or work?",
+      sub: "Has anyone close to you noticed or commented?",
+      options: [
+        { label: "Not at all", points: 0 },
+        { label: "A little — minor inconveniences", points: 1 },
+        { label: "Yes — it's becoming a problem", points: 2 },
+        { label: "Significantly — others have raised concerns", points: 3 }
+      ]
+    }
+  ];
+
+  let currentQuestion = 0;
+  let answers = new Array(questions.length).fill(null);
+
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+
+  function startQuiz() {
+    document.getElementById('welcomeScreen').classList.remove('active');
+    document.getElementById('questionScreen').classList.add('active');
+    currentQuestion = 0;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById('questionNum').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+    document.getElementById('questionText').textContent = q.text;
+    document.getElementById('questionSub').textContent = q.sub;
+
+    const optionsContainer = document.getElementById('optionsContainer');
+    optionsContainer.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option' + (answers[currentQuestion] === idx ? ' selected' : '');
+      btn.innerHTML = `<span class="option-radio"></span><span>${opt.label}</span>`;
+      btn.onclick = () => selectOption(idx);
+      optionsContainer.appendChild(btn);
+    });
+
+    // Progress
+    const pct = ((currentQuestion) / questions.length) * 100;
+    progressFill.style.width = pct + '%';
+    progressText.textContent = `${currentQuestion + 1} / ${questions.length}`;
+
+    // Buttons
+    document.getElementById('backBtn').style.display = currentQuestion === 0 ? 'none' : 'flex';
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.disabled = answers[currentQuestion] === null;
+    nextBtn.textContent = currentQuestion === questions.length - 1 ? 'See result →' : 'Next →';
+
+    window.scrollTo(0, 0);
+  }
+
+  function selectOption(idx) {
+    answers[currentQuestion] = idx;
+    renderQuestion();
+  }
+
+  function nextQuestion() {
+    if (answers[currentQuestion] === null) return;
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      renderQuestion();
+    }
+  }
+
+  function showResult() {
+    document.getElementById('questionScreen').classList.remove('active');
+    document.getElementById('resultScreen').classList.add('active');
+
+    let totalScore = 0;
+    answers.forEach((ansIdx, qIdx) => {
+      totalScore += questions[qIdx].options[ansIdx].points;
+    });
+
+    document.getElementById('scoreNum').textContent = totalScore;
+    progressFill.style.width = '100%';
+    progressText.textContent = 'Complete';
+
+    const card = document.getElementById('resultCard');
+    const title = document.getElementById('resultTitle');
+    const band = document.getElementById('resultBand');
+    const text = document.getElementById('resultText');
+    const list = document.getElementById('resultList');
+
+    let bandClass, bandTitle, bandLabel, bandText, recommendations;
+
+    if (totalScore <= 6) {
+      bandClass = 'green';
+      bandTitle = 'Looks healthy.';
+      bandLabel = 'Within normal range';
+      bandText = "Your responses suggest your memory is functioning well. Occasional forgetfulness is completely normal and happens to everyone.";
+      recommendations = [
+        "Maintain good sleep — 7 to 9 hours per night",
+        "Stay physically active and socially engaged",
+        "Continue challenging your brain with reading, puzzles, or learning"
+      ];
+    } else if (totalScore <= 12) {
+      bandClass = 'green';
+      bandTitle = 'Mostly normal.';
+      bandLabel = 'Mild and likely manageable';
+      bandText = "Some everyday forgetfulness is showing — this is very common and often linked to stress, sleep, or busy schedules rather than anything serious.";
+      recommendations = [
+        "Review your sleep, stress level, and screen time",
+        "Use lists and reminders to reduce mental load",
+        "Re-take this check in a month to see if anything changes"
+      ];
+    } else if (totalScore <= 18) {
+      bandClass = 'yellow';
+      bandTitle = 'Worth keeping an eye on.';
+      bandLabel = 'Noticeable — monitor closely';
+      bandText = "Your responses suggest forgetfulness is happening more often than typical. This isn't necessarily concerning, but it's worth paying attention to.";
+      recommendations = [
+        "Track when forgetfulness happens — time of day, context, mood",
+        "Check sleep quality, hydration, and any new medications",
+        "Consider a check-in with your doctor if it continues for several weeks",
+        "Re-take this check in 2–4 weeks to see if it changes"
+      ];
+    } else {
+      bandClass = 'red';
+      bandTitle = 'Consider a professional check.';
+      bandLabel = 'Significant — recommend medical input';
+      bandText = "Your responses suggest forgetfulness is affecting daily life in meaningful ways. Many treatable causes exist (sleep disorders, thyroid issues, vitamin deficiency, depression, medication side-effects), so don't assume the worst.";
+      recommendations = [
+        "Book an appointment with your doctor for a memory assessment",
+        "Bring a family member who can describe what they've noticed",
+        "List any medications, supplements, and recent life changes",
+        "Don't delay — early evaluation gives the most options"
+      ];
+    }
+
+    card.className = 'result-card ' + bandClass;
+    title.textContent = bandTitle;
+    band.textContent = bandLabel;
+    text.textContent = bandText;
+    list.innerHTML = recommendations.map(r => `<li>${r}</li>`).join('');
+
+    window.scrollTo(0, 0);
+  }
+
+  function shareWhatsApp() {
+    const score = document.getElementById('scoreNum').textContent;
+    const band = document.getElementById('resultBand').textContent;
+    const url = window.location.href;
+    const text = `🧠 I just took the Memory Check.\n\nMy result: ${score}/24 — ${band}\n\nTry it yourself: ${url}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  function restart() {
+    currentQuestion = 0;
+    answers = new Array(questions.length).fill(null);
+    document.getElementById('resultScreen').classList.remove('active');
+    document.getElementById('welcomeScreen').classList.add('active');
+    progressFill.style.width = '0%';
+    progressText.textContent = 'Start';
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
