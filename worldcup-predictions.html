@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚽ World Cup Predictions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a1628;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 40px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  .header .subtitle {
+    font-size: 13px;
+    color: #7a9cc0;
+    margin-top: 4px;
+  }
+
+  .trophy { font-size: 40px; margin-bottom: 8px; }
+
+  .name-section {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 20px;
+  }
+
+  .name-section label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #7a9cc0;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+
+  .name-section input {
+    width: 100%;
+    padding: 12px 16px;
+    background: #152236;
+    border: 1.5px solid #1e3450;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .name-section input:focus { border-color: #3b82f6; }
+  .name-section input::placeholder { color: #3a5470; }
+
+  .matches {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .match-card {
+    background: #152236;
+    border: 1.5px solid #1e3450;
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .match-card:hover { border-color: #2a4a70; }
+
+  .match-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #3b82f6;
+    margin-bottom: 10px;
+  }
+
+  .match-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+  }
+
+  .team .flag { font-size: 28px; line-height: 1; }
+
+  .team .name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #c8ddf0;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .score-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .score-box input {
+    width: 52px;
+    height: 52px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    background: #0a1628;
+    border: 2px solid #1e3450;
+    border-radius: 10px;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -moz-appearance: textfield;
+  }
+
+  .score-box input::-webkit-inner-spin-button,
+  .score-box input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  .score-box input:focus {
+    border-color: #3b82f6;
+    background: #0e1f36;
+  }
+
+  .score-box input.filled {
+    border-color: #22c55e;
+    color: #86efac;
+  }
+
+  .vs {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3a5470;
+    padding: 0 2px;
+  }
+
+  .btn-share {
+    margin-top: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 15px;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn-share:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-share:active { transform: translateY(0); }
+
+  .result-box {
+    display: none;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 420px;
+    background: #152236;
+    border: 1.5px solid #22c55e;
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+
+  .result-box .result-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #22c55e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .result-text {
+    font-size: 14px;
+    color: #e2f0ff;
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  .copy-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 11px;
+    background: #22c55e;
+    color: #0a1628;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .copy-btn:hover { opacity: 0.88; }
+
+  .copied-msg {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #22c55e;
+    display: none;
+  }
+
+  .footer {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #2a4060;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="trophy">🏆</div>
+  <h1>World Cup Predictions</h1>
+  <div class="subtitle">Group Stage · Today's Matches</div>
+</div>
+
+<div class="name-section">
+  <label>Your Name</label>
+  <input type="text" id="playerName" placeholder="Enter your name…" maxlength="30">
+</div>
+
+<div class="matches" id="matchesContainer"></div>
+
+<button class="btn-share" onclick="generatePrediction()">⚽ Generate My Prediction</button>
+
+<div class="result-box" id="resultBox">
+  <div class="result-title">📋 Your Prediction — Ready to Share</div>
+  <div class="result-text" id="resultText"></div>
+  <button class="copy-btn" onclick="copyToClipboard()">📋 Copy for WhatsApp</button>
+  <div class="copied-msg" id="copiedMsg">✅ Copied! Paste into WhatsApp</div>
+</div>
+
+<div class="footer">Tap a score box · Type your number · Hit Generate</div>
+
+<script>
+const matches = [
+  { id: 'm1', home: '🇨🇿', homeName: 'Czech Rep.', away: '🇿🇦', awayName: 'S. Africa',  label: 'Match 1' },
+  { id: 'm2', home: '🇨🇭', homeName: 'Switzerland', away: '🇧🇦', awayName: 'Bosnia',     label: 'Match 2' },
+  { id: 'm3', home: '🇨🇦', homeName: 'Canada',      away: '🇶🇦', awayName: 'Qatar',      label: 'Match 3' },
+  { id: 'm4', home: '🇲🇽', homeName: 'Mexico',      away: '🇰🇷', awayName: 'S. Korea',   label: 'Match 4' },
+];
+
+const container = document.getElementById('matchesContainer');
+
+matches.forEach(m => {
+  container.innerHTML += `
+    <div class="match-card">
+      <div class="match-label">${m.label}</div>
+      <div class="match-row">
+        <div class="team">
+          <span class="flag">${m.home}</span>
+          <span class="name">${m.homeName}</span>
+        </div>
+        <div class="score-inputs">
+          <div class="score-box">
+            <input type="number" id="${m.id}_h" min="0" max="99" placeholder="0" oninput="onScore(this)">
+          </div>
+          <span class="vs">:</span>
+          <div class="score-box">
+            <input type="number" id="${m.id}_a" min="0" max="99" placeholder="0" oninput="onScore(this)">
+          </div>
+        </div>
+        <div class="team">
+          <span class="flag">${m.away}</span>
+          <span class="name">${m.awayName}</span>
+        </div>
+      </div>
+    </div>`;
+});
+
+function onScore(el) {
+  el.value = el.value.replace(/[^0-9]/g, '').slice(0, 2);
+  el.classList.toggle('filled', el.value !== '');
+}
+
+function generatePrediction() {
+  const name = document.getElementById('playerName').value.trim() || 'Anonymous';
+
+  let lines = [];
+  let allFilled = true;
+
+  matches.forEach(m => {
+    const h = document.getElementById(`${m.id}_h`).value;
+    const a = document.getElementById(`${m.id}_a`).value;
+    if (h === '' || a === '') { allFilled = false; return; }
+
+    const hg = parseInt(h), ag = parseInt(a);
+    let result = hg > ag ? `${m.homeName} wins` : hg < ag ? `${m.awayName} wins` : 'Draw';
+    lines.push(`${m.home} ${m.homeName} ${hg} – ${ag} ${m.awayName} ${m.away}  (${result})`);
+  });
+
+  if (!allFilled) {
+    alert('Please enter a score for every match before generating.');
+    return;
+  }
+
+  const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const text = `⚽ World Cup Predictions\n👤 ${name}\n📅 ${today}\n\n` + lines.join('\n') + `\n\n🏆 Good luck everyone!`;
+
+  document.getElementById('resultText').textContent = text;
+  const box = document.getElementById('resultBox');
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('copiedMsg').style.display = 'none';
+}
+
+function copyToClipboard() {
+  const text = document.getElementById('resultText').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const msg = document.getElementById('copiedMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 3000);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copiedMsg').style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
